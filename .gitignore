@@ -1,0 +1,10 @@
+# Private notes, audits, backups and real-project drawings: never published
+private/
+
+# Per-machine routing and overrides
+*.local.md
+
+# OS and Python noise
+.DS_Store
+__pycache__/
+*.pyc

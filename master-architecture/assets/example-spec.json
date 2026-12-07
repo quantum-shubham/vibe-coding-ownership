@@ -1,0 +1,56 @@
+{
+  "title": "Example service: the complete architecture",
+  "subtitle": "A tiny made-up system that shows every block the builder supports. Replace every word with facts from the real code.",
+  "legend": [["People & apps", "violet"], ["API", "blue"], ["Workers", "green"], ["AI", "yellow"], ["Storage", "gray"]],
+  "how_to_read": "Follow the sections top to bottom. Sticky notes explain in plain words. Solid arrows are calls, dashed arrows are replies or reads.",
+  "sections": [
+    {
+      "title": "The big picture: who talks to whom",
+      "subtitle": "One API, one worker, one database. Numbers here would be real config values.",
+      "color": "violet",
+      "rows": [
+        {"gap": 300, "items": [
+          {"id": "ui", "size": "lg", "color": "violet", "title": "Browser", "subtitle": "Next.js app", "bullets": ["uploads files", "reads live progress"]},
+          {"id": "api", "size": "lg", "color": "blue", "title": "API container", "subtitle": "FastAPI, port 8000", "bullets": ["checks the key", "queues the job"]},
+          {"id": "db", "size": "lg", "color": "gray", "title": "Postgres", "subtitle": "one shared database", "bullets": ["jobs table", "results table"]}
+        ]},
+        [
+          {"type": "note", "w": 560, "text": "The API takes the upload and puts a job in a queue. The worker picks it up later."},
+          {"id": "worker", "size": "lg", "color": "green", "title": "Worker", "subtitle": "python -m worker", "bullets": ["runs 4 jobs at once"]}
+        ]
+      ],
+      "arrows": [
+        {"from": "ui", "to": "api", "label": "POST /analyze"},
+        {"from": "api", "to": "ui", "label": "SSE events", "dashed": true},
+        {"from": "api", "to": "db", "label": "insert job"},
+        {"from": "db", "to": "api", "label": "poll", "dashed": true},
+        {"from": "db", "to": "worker", "label": "claim job"}
+      ]
+    },
+    {
+      "title": "Inside a job",
+      "color": "pink",
+      "rows": [
+        [{"type": "group", "id": "par", "label": "in parallel, each step fails open", "items": [
+          {"id": "s1", "title": "5a · Describe", "subtitle": "captions for figures"},
+          {"id": "s2", "title": "5b · Check", "subtitle": "facts against the source"}
+        ]}],
+        [
+          {"id": "out", "title": "Save", "subtitle": "writes the result row", "color": "gray"},
+          {"type": "code", "title": "worker/stages.py (excerpt)", "lines": [
+            ["def run(job):", "def"],
+            ["    result = describe(job)", "key"],
+            ["    # every stage is checkpointed", "comment"],
+            ["    return 'done'", "str"]
+          ]}
+        ]
+      ],
+      "arrows": [{"from": "par", "to": "out", "label": "results"}]
+    },
+    {
+      "title": "Clients at a glance",
+      "color": "gray",
+      "rows": [[{"type": "table", "header": ["Client", "Describe", "Check"], "rows": [["Acme (1)", "yes", "-"], ["Globex (2)", "yes", "2 slots"]]}]]
+    }
+  ]
+}
