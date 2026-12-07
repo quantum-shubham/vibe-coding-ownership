@@ -2,8 +2,9 @@
 
     python3 scripts/check.py
 
-Checks every <skill>/SKILL.md (frontmatter, name, description length, size), every relative
-Markdown link, that master-architecture still builds its example, and, if private/denylist.txt
+Checks every skills/<name>/SKILL.md (frontmatter, name, description length, size), the Claude
+and Codex plugin manifests, every relative Markdown link, that master-architecture still builds
+its example, and, if private/denylist.txt
 exists (gitignored; one word per line), that no published file contains a private word.
 """
 import json
@@ -25,7 +26,7 @@ def published(path):
 files = [p for p in ROOT.rglob("*") if p.is_file() and published(p) and p.name != ".DS_Store"]
 
 # 1. skills: frontmatter and size (Agent Skills format: name <= 64 chars, description <= 1024)
-skills = sorted(ROOT.glob("*/SKILL.md"))
+skills = sorted(ROOT.glob("skills/*/SKILL.md"))
 for s in skills:
     text = s.read_text(encoding="utf-8")
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
@@ -40,15 +41,29 @@ for s in skills:
     if text.count("\n") > 500:
         errors.append(f"{s.parent.name}: SKILL.md is over 500 lines; move detail to reference files")
 
-# 2. relative links resolve
+# 2. plugin manifests parse and agree on the plugin name
+manifests = [".claude-plugin/marketplace.json", ".claude-plugin/plugin.json",
+             ".codex-plugin/plugin.json", ".agents/plugins/marketplace.json"]
+names = set()
+for m in manifests:
+    try:
+        d = json.loads((ROOT / m).read_text(encoding="utf-8"))
+        names.add(d["name"])
+        names.update(p["name"] for p in d.get("plugins", []))
+    except (OSError, ValueError, KeyError) as e:
+        errors.append(f"{m}: {e}")
+if len(names) > 1:
+    errors.append(f"plugin manifests disagree on the name: {sorted(names)}")
+
+# 3. relative links resolve
 for md in (p for p in files if p.suffix == ".md"):
     for target in re.findall(r"\]\(([^)#\s]+)", md.read_text(encoding="utf-8")):
         if not re.match(r"[a-z]+:", target) and not (md.parent / target).exists():
             errors.append(f"{md.relative_to(ROOT)}: broken link {target}")
 
-# 3. master-architecture builds its example, and a wrapped subtitle stays above the first row
-build = ROOT / "master-architecture/scripts/build.py"
-spec = json.loads((ROOT / "master-architecture/assets/example-spec.json").read_text())
+# 4. master-architecture builds its example, and a wrapped subtitle stays above the first row
+build = ROOT / "skills/master-architecture/scripts/build.py"
+spec = json.loads((ROOT / "skills/master-architecture/assets/example-spec.json").read_text())
 spec["sections"][0]["subtitle"] = "word " * 900
 with tempfile.TemporaryDirectory() as d:
     sp, op = pathlib.Path(d, "spec.json"), pathlib.Path(d, "out.excalidraw")
@@ -63,7 +78,7 @@ with tempfile.TemporaryDirectory() as d:
         if sub["y"] + sub["height"] > first["y"]:
             errors.append("master-architecture: a long section subtitle overlaps the first row")
 
-# 4. no private words in anything that would be published
+# 5. no private words in anything that would be published
 deny = ROOT / "private/denylist.txt"
 if deny.exists():
     words = [w.strip().lower() for w in deny.read_text().splitlines() if w.strip() and not w.startswith("#")]

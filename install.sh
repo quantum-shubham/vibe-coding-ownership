@@ -3,16 +3,17 @@
 # Links (not copies), so a `git pull` here updates every tool at once.
 # A real folder already at the target is moved to ~/.skill-backups/<name>-<time>, never deleted.
 #
-#   sh install.sh             # Claude Code, Codex + Antigravity, OpenCode
+#   sh install.sh             # Claude Code, Codex, Antigravity and OpenCode
 #   sh install.sh --remove    # remove only the links that point into this repo
 set -eu
 
 REPO=$(cd "$(dirname "$0")" && pwd)
-TARGETS="$HOME/.claude/skills $HOME/.agents/skills $HOME/.config/opencode/skills"
-# ~/.claude/skills: Claude Code · ~/.agents/skills: Codex and Antigravity · ~/.config/opencode/skills: OpenCode
+TARGETS="$HOME/.claude/skills $HOME/.agents/skills"
+# ~/.claude/skills: Claude Code · ~/.agents/skills: Codex and Antigravity.
+# OpenCode reads both of these too, so a third link would show every skill twice.
 STAMP=$(date +%Y%m%d-%H%M%S)
 
-for skill in "$REPO"/*/SKILL.md; do
+for skill in "$REPO"/skills/*/SKILL.md; do
   dir=$(dirname "$skill"); name=$(basename "$dir")
   for t in $TARGETS; do
     dest="$t/$name"

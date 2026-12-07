@@ -1,0 +1,40 @@
+{
+  "name": "vibe-coding-ownership",
+  "version": "1.0.0",
+  "description": "Skills that make AI coding agents change less, prove more, and leave the human owning every change.",
+  "author": {
+    "name": "quantum-shubham",
+    "url": "https://github.com/quantum-shubham"
+  },
+  "homepage": "https://github.com/quantum-shubham/vibe-coding-ownership",
+  "repository": "https://github.com/quantum-shubham/vibe-coding-ownership",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "code-ownership",
+    "code-review",
+    "context-window",
+    "tokens",
+    "architecture"
+  ],
+  "interface": {
+    "displayName": "Vibe Coding Ownership",
+    "shortDescription": "Change less, prove more, own every change",
+    "longDescription": "An ownership workflow for AI coding (task modes, hard rules, living docs, verification and a pre-acceptance quiz), plus lean-change, self-review, context-budget and master-architecture skills.",
+    "developerName": "quantum-shubham",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/quantum-shubham/vibe-coding-ownership",
+    "defaultPrompt": [
+      "Review your own changes before you say done",
+      "Fix this bug with the smallest complete change",
+      "Draw this repo's architecture as one map"
+    ],
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png",
+    "brandColor": "#00A9FF"
+  }
+}

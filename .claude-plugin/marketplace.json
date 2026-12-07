@@ -1,0 +1,14 @@
+{
+  "name": "vibe-coding-ownership",
+  "owner": { "name": "quantum-shubham", "url": "https://github.com/quantum-shubham" },
+  "metadata": {
+    "description": "Skills that make AI coding agents change less, prove more, and leave the human owning every change."
+  },
+  "plugins": [
+    {
+      "name": "vibe-coding-ownership",
+      "source": "./",
+      "description": "Ownership workflow (modes, hard rules, living docs, verification, quiz) plus lean-change, self-review, context-budget and master-architecture."
+    }
+  ]
+}

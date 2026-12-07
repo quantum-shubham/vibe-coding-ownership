@@ -4,7 +4,7 @@ Status: current · Owner: quantum-shubham · Verified against code: 2026-12-07
 
 ## How a coding task moves through the skills
 
-1. The agent sees the skill descriptions at session start. A coding task loads `vibe-coding-ownership/SKILL.md`.
+1. The agent sees the skill descriptions at session start. A coding task loads `skills/vibe-coding-ownership/SKILL.md`.
 2. **§3 Classify:** investigation, review, planning or implementation. Investigation and review change no files.
 3. **§4 Start:** read the project's README index, DECISIONS, LIVE_STATE and FLOW. Gather context the `context-budget` way. Open `reference/ROUTING.md` (or `ROUTING.local.md`) only when a specialist could help.
 4. **Implementation:** `lean-change` sets scope (reach map, then reuse ladder).
@@ -18,5 +18,5 @@ Status: current · Owner: quantum-shubham · Verified against code: 2026-12-07
 
 ## Repo tooling
 
-- `install.sh`: links each `<skill>/` into the tools' skills folders (`--remove` undoes it).
-- `scripts/check.py`: frontmatter, links, example build, private-word scan. Run it before every push.
+- `install.sh`: links each `skills/<name>/` into the tools' skills folders (`--remove` undoes it).
+- `scripts/check.py`: frontmatter, plugin manifests, links, example build, private-word scan. Run it, plus `claude plugin validate . --strict`, before every push.

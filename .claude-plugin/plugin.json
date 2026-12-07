@@ -1,0 +1,10 @@
+{
+  "name": "vibe-coding-ownership",
+  "description": "Skills that make AI coding agents change less, prove more, and leave the human owning every change: an ownership workflow, smallest-complete-change, self-review, context and token budgeting, and whole-system architecture maps.",
+  "version": "1.0.0",
+  "author": { "name": "quantum-shubham", "url": "https://github.com/quantum-shubham" },
+  "homepage": "https://github.com/quantum-shubham/vibe-coding-ownership",
+  "repository": "https://github.com/quantum-shubham/vibe-coding-ownership",
+  "license": "MIT",
+  "keywords": ["skills", "code-ownership", "code-review", "context-window", "tokens", "architecture", "excalidraw", "codex", "antigravity", "opencode"]
+}
