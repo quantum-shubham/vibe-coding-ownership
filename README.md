@@ -2,7 +2,7 @@
 
 Skills that make AI coding agents change less, prove more, and leave the human owning every change. Plain Markdown skills in the open [Agent Skills](https://agentskills.io) format, for Claude Code, Codex, Antigravity and OpenCode.
 
-AI agents write code fast, but the code often comes back bigger than needed, "done" without being checked, and understood by nobody. This pack adds the missing discipline as a few short skills that load only when needed. Installed, the whole pack adds about 870 tokens to a session (measured with `claude plugin details`); each skill's full text loads only when it is used.
+AI agents write code fast, but the code often comes back bigger than needed, "done" without being checked, and understood by nobody. This pack adds the missing discipline as a few short skills that load only when needed. Installed, the whole pack adds about 1,460 tokens to a session (measured with `claude plugin details`, December 2026); each skill's full text loads only when it is used.
 
 ## Skills
 
@@ -13,6 +13,7 @@ AI agents write code fast, but the code often comes back bigger than needed, "do
 | [`self-review`](skills/self-review/SKILL.md) | The agent checks its own uncommitted diff for scope, size, correctness and safety, then proves it by running the real checks | Before saying "done" |
 | [`context-budget`](skills/context-budget/SKILL.md) | Keeps the context window lean and token use low: read less, delegate wide searches, checkpoint to files, protect the prompt cache | Long sessions, big repos, near usage limits |
 | [`master-architecture`](skills/master-architecture/SKILL.md) | Draws a whole system as one readable Excalidraw map from a JSON list of facts | "Draw our architecture", onboarding maps |
+| [`system-design-ladder`](skills/system-design-ladder/SKILL.md) | Adds each piece of a system (load balancer, cache, replicas, shards, queue, rate limit, circuit breaker…) only when a measured problem calls for it, and reviews a codebase for the failures each one prevents | "Will this scale", designing for more users, slowness, duplicates or outages under load |
 
 ## How they fit
 

@@ -8,7 +8,7 @@
     {
       "name": "vibe-coding-ownership",
       "source": "./",
-      "description": "Ownership workflow (modes, hard rules, living docs, verification, quiz) plus lean-change, self-review, context-budget and master-architecture."
+      "description": "Ownership workflow (modes, hard rules, living docs, verification, quiz) plus lean-change, self-review, context-budget, master-architecture and system-design-ladder."
     }
   ]
 }

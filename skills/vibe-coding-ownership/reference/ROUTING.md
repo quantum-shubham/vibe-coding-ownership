@@ -12,6 +12,7 @@ The authority order in SKILL.md §1 applies to every row: other skills give chec
 | Before saying "done" on your own change | `self-review` |
 | Long session, big repo, nearing a usage limit, or a slow, bloated context | `context-budget` |
 | Map a whole system or repo as one Excalidraw diagram | `master-architecture` |
+| Design or review for scale, load, slowness, duplicates or outages | `system-design-ladder` |
 
 ## Clarify and plan
 

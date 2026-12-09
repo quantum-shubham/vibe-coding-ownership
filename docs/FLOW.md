@@ -1,6 +1,6 @@
 # Flow
 
-Status: current · Owner: quantum-shubham · Verified against code: 2026-12-07
+Status: current · Owner: quantum-shubham · Verified against code: 2026-12-09
 
 ## How a coding task moves through the skills
 
@@ -15,6 +15,10 @@ Status: current · Owner: quantum-shubham · Verified against code: 2026-12-07
 ## master-architecture
 
 `spec.json` (facts) → `scripts/build.py` `build()` → for each section: `place()` lays out rows of blocks (`card`, `note`, `code`, `table`, `group`), then `arrow()` joins blocks by id → `.excalidraw` JSON. `__main__` checks that element ids are unique; `build()` fails if an arrow names an unknown id.
+
+## system-design-ladder
+
+`vibe-coding-ownership` §4 routes scale, load, duplicate-write and outage questions here. SKILL.md §1 picks a mode (design, review, incident; incident first triages with the golden signals). Design starts from the five questions (§2); every mode then maps a measured symptom to one box through the §3 table, which links to a single reference file: `scale.md` (one request end to end, measuring, scale out, stateless, index, cache), `data.md` (backups, replicas, shards, object storage, CDN) or `reliability.md` (queue, idempotency, rate limit, timeouts/backoff/breaker, monitoring, failure drill). Review mode maps one request, walks the §4 risk list using each entry's "Find it in code" line, then runs the failure drill.
 
 ## Repo tooling
 

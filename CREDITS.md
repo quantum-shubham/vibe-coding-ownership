@@ -9,6 +9,8 @@ Every file in this repo is written for this project. No text or code is copied f
 | "Smallest complete change" as a standing rule for coding agents | `lean-change` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
 | Decision records that are appended, never rewritten | `vibe-coding-ownership` (DECISIONS.md) | Michael Nygard, "Documenting Architecture Decisions" (2011) |
 | Deep modules and keeping interfaces small | `lean-change` | John Ousterhout, *A Philosophy of Software Design* |
+| Teaching system design as one problem, one box at a time, and the five starting questions (requirements, estimate, bottleneck, trade-off, monitoring) | `system-design-ladder` | Zachary Huang, ["Give Me 44 Minutes, I'll Make System Design Click Forever"](https://www.youtube.com/watch?v=AhPWujejHCs) (video) |
+| The four golden signals; rough network round-trip times; exponential backoff with jitter | `system-design-ladder` | Google, *Site Reliability Engineering*; Peter Norvig, "Teach Yourself Programming in Ten Years" (timings table); the AWS Builders' Library on timeouts, retries and backoff with jitter |
 
 ## Formats and facts
 

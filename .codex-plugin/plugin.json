@@ -1,6 +1,6 @@
 {
   "name": "vibe-coding-ownership",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Skills that make AI coding agents change less, prove more, and leave the human owning every change.",
   "author": {
     "name": "quantum-shubham",
@@ -15,12 +15,13 @@
     "code-review",
     "context-window",
     "tokens",
-    "architecture"
+    "architecture",
+    "system-design"
   ],
   "interface": {
     "displayName": "Vibe Coding Ownership",
     "shortDescription": "Change less, prove more, own every change",
-    "longDescription": "An ownership workflow for AI coding (task modes, hard rules, living docs, verification and a pre-acceptance quiz), plus lean-change, self-review, context-budget and master-architecture skills.",
+    "longDescription": "An ownership workflow for AI coding (task modes, hard rules, living docs, verification and a pre-acceptance quiz), plus lean-change, self-review, context-budget, master-architecture and system-design-ladder skills.",
     "developerName": "quantum-shubham",
     "category": "Developer Tools",
     "capabilities": [

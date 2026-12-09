@@ -50,7 +50,7 @@ If the mode is unclear, use Investigation and ask before editing. A bug found du
 1. Read the README index, `DECISIONS.md` (status `live`), `LIVE_STATE.md` and `FLOW.md`. A doc with no "Verified against code" date, or one older than about 90 days, is unverified: check its claims in code. `archived` or `superseded` docs are history, not guidance.
 2. Gather context cheaply (`context-budget`): search before reading, read only the lines you need, delegate wide searches. Code wins over docs and over generated graphs or summaries.
 3. No docs yet? Offer to scaffold only what the project needs from `templates/` (minimum: README index, `DECISIONS.md`, `FLOW.md`). Never invent requirements to fill a template. Details: `reference/docs-system.md` → "Setting up docs".
-4. Open `reference/ROUTING.md` only when a specialist could help. Load one or two rows and say in one line which skill and why. If no row fits, use none.
+4. Open `reference/ROUTING.md` only when a specialist could help. Load one or two rows and say in one line which skill and why. If no row fits, use none. Scale, load, duplicate-write or outage questions always load `system-design-ladder`.
 5. A risky change (behaviour, thresholds, data or schema migration, anything hard to undo) gets a short spec first (`templates/SPEC.md`). The human agrees the pass/fail gate before any results are seen.
 
 ## 5. Verification gates (before saying "done", "fixed" or "passing")

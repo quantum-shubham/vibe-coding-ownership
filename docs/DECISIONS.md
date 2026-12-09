@@ -1,6 +1,6 @@
 # Decisions
 
-Status: current · Owner: quantum-shubham · Verified against code: 2026-12-07
+Status: current · Owner: quantum-shubham · Verified against code: 2026-12-09
 
 ## D-001 [2026-12-07] – One repo of small, self-contained skills
 - **Status**: live
@@ -45,3 +45,15 @@ Status: current · Owner: quantum-shubham · Verified against code: 2026-12-07
 - **Trade-offs accepted**: as a plugin, skills get a prefix (`vibe-coding-ownership:lean-change`); installing both ways duplicates skills, so the README says pick one. `CLAUDE.md` moved to `.claude/CLAUDE.md`, because a root CLAUDE.md in a plugin is never loaded.
 - **Pass/fail gate**: `claude plugin validate . --strict` passes, and a test install in a throwaway config folder shows all 5 skills in Claude Code and in Codex; held on 2026-12-07
 - **Where in code**: `.claude-plugin/`, `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `skills/`
+
+## D-007 [2026-12-09] – System design as one skill, one measured problem per box
+- **Status**: live
+- **Problem / trigger**: the user asked to turn the system design lessons of Zachary Huang's video "Give Me 44 Minutes, I'll Make System Design Click Forever" into skills for this pack.
+- **Options considered**: one skill per technique (about ten); one skill with reference files; a single long SKILL.md
+- **Chosen and why**: one skill, `system-design-ladder`. Its SKILL.md holds the method (five questions, symptom → box table, codebase review list); detail lives in three reference files (`scale`, `data`, `reliability`) that load only for the symptom at hand. Ten skills would add ten descriptions to every session (against D-001's lean context) and would overlap.
+- **Trade-offs accepted**: a single description must trigger for many kinds of request, so it is long (under the 1024-character limit). Named `system-design-ladder`, not `system-design`, because other installed skills already use that name.
+- **Written in our own words**: no transcript text is copied; the video is credited in CREDITS.md.
+- **Routing**: with many skills installed, the description alone did not get the skill loaded, because `vibe-coding-ownership` loads first and did not open ROUTING.md. Its §4 step 4 now names `system-design-ladder` for scale, load, duplicate-write and outage questions.
+- **Pass/fail gate**: six headless `claude -p` runs on a small sample app (scale question, duplicate-vote question, rename request), alone and with the full local skill set. Both questions must load the skill and the rename must not. Held on 2026-12-09, after a broader description and the routing line; before them, 1 of 4 positive runs loaded it. The agents did not open the reference files on that 40-line app, so use on a large codebase is not yet shown.
+- **Reviewed**: two independent reviews (skill quality; backend accuracy) on 2026-12-09. Their fixes are in: atomic idempotency-key claims, delete-after-commit cache invalidation with scoped keys, backups before replicas, outbox for queue writes, single-layer retries, health checks without shared dependencies, connection-pool limits, rate-limit client identity, a no-production rule, incident triage, and an "Add when" line on every entry.
+- **Where in code**: `skills/system-design-ladder/`, `skills/vibe-coding-ownership/SKILL.md` §4
